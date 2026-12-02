@@ -18,7 +18,8 @@ briccraft-import = { path = "../briccraft-import" }
 ferroui-base.workspace = true
 ferroui-controls.workspace = true
 ferroui-view.workspace = true
-ferroui-browser.workspace = true
+# The render backend of the browser platform: the workspace entry of FerroUI has no default features.
+ferroui-browser = { workspace = true, features = ["skia"] }
 # The four standard weights of Inter (BricCraft names no Thin or Light), as files of the site that
 # the loader fetches beside the module and registers before the start (FerroUI/docs/apps.md,
 # section 5). A path dependency, because the workspace entry keeps the default features.
