@@ -14,12 +14,15 @@ concurrency:
   cancel-in-progress: true
 jobs:
   application:
-    uses: wieslawsoltes/FerroUI/.github/workflows/app.yml@00ce4476c21bc279c167ba972390d0175b3afd79
+    uses: wieslawsoltes/FerroUI/.github/workflows/app.yml@f9155bac2cc694dd085ebfdbcee14b8df463779d
     with:
       test: ''
       check: ''
       script: ''
       browser-package: briccraft-browser
+      # GitHub Pages compresses with gzip only: the module is published as brotli and decoded by the
+      # loader of the page (FerroUI/docs/apps.md, "Brotli for GitHub Pages").
+      browser-brotli: true
       browser-script: |
         node tests/import-host.mjs
         node tests/elevation-host.mjs
